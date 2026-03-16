@@ -7,6 +7,12 @@
   -moz-osx-font-smoothing: grayscale;
 
   --color-primary: #3b82f6;
+
+  --header-height: 48px;
+  --chat-title-height: 48px;
+  --chat-history-height: calc(
+    100vh - var(--header-height) - var(--chat-title-height) - 48px
+  );
 }
 
 body {

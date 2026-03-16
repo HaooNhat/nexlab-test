@@ -24,7 +24,7 @@ export const generateMockConversations = (): Conversation[] => {
   const createUser = (id: string, name: string, seed: string): User => ({
     id,
     name,
-    avatar: `https://api.dicebear.com/9.x/pixel-art/svg?seed=${seed}`,
+    avatar: `https://api.dicebear.com/9.x/toon-head/svg?seed=${seed}`,
   });
 
   return [
