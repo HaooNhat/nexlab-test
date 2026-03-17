@@ -1,17 +1,20 @@
+import { cn } from "@/lib/utils";
+import { useUserStore } from "@/store/userStore";
 import {
-  faCalendar,
-  faFile,
-  faHouse,
-  faMessage,
-} from "@fortawesome/free-regular-svg-icons";
-import { faAngleDown, faGear, faTag } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+  Calendar,
+  ChevronDown,
+  File,
+  House,
+  MessageSquare,
+  Settings,
+  Tag,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
-import { cn } from "../../lib/utils";
-import { useUserStore } from "../../store/userStore";
 
-type SidebarProps = { className?: string };
+interface SidebarProps {
+  className?: string;
+}
 
 export function Sidebar({ className }: SidebarProps) {
   const [open, setOpen] = useState<boolean>(true);
@@ -29,7 +32,7 @@ export function Sidebar({ className }: SidebarProps) {
       layout
       onLayoutAnimationComplete={() => setLayoutDone(true)}
       className={cn(
-        "bg-gray-300 flex flex-col gap-3",
+        "bg-sidebar flex flex-col gap-3",
         open ? "min-w-[150px] max-w-[300px]" : "min-w-[40px] max-w-[60px]",
         className,
       )}
@@ -128,7 +131,7 @@ function UserInformation({
                 rotate: open ? 0 : -90,
               }}
             >
-              <FontAwesomeIcon icon={faAngleDown} className="text-base" />
+              <ChevronDown className="text-base" />
             </motion.div>
           </motion.button>
         </div>
@@ -149,24 +152,24 @@ function NavigationMenu({
   const menuItems = [
     {
       id: "properties",
-      icon: faHouse,
+      icon: House,
       label: "PROPERTIES",
     },
-    { id: "chat", icon: faMessage, label: "CHAT" },
+    { id: "chat", icon: MessageSquare, label: "CHAT" },
     {
       id: "calendar",
-      icon: faCalendar,
+      icon: Calendar,
       label: "CALENDAR",
     },
-    { id: "offers", icon: faTag, label: "OFFERS" },
+    { id: "offers", icon: Tag, label: "OFFERS" },
     {
       id: "documents",
-      icon: faFile,
+      icon: File,
       label: "DOCUMENTS",
     },
     {
       id: "settings",
-      icon: faGear,
+      icon: Settings,
       label: "SETTINGS",
     },
   ];
@@ -191,8 +194,11 @@ function NavigationMenu({
                 isActive && "text-blue-500",
               )}
             >
-              <motion.div layout="position" className="w-7 text-lg">
-                <FontAwesomeIcon icon={i.icon} />
+              <motion.div
+                layout="position"
+                className="size-6 flex items-center justify-center text-lg"
+              >
+                <i.icon className="size-5" />
               </motion.div>
               {open && layoutDone && (
                 <motion.p

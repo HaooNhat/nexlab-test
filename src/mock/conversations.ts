@@ -25,6 +25,7 @@ export const generateMockConversations = (): Conversation[] => {
     id,
     name,
     avatar: `https://api.dicebear.com/9.x/toon-head/svg?seed=${seed}`,
+    status: "buy",
   });
 
   return [

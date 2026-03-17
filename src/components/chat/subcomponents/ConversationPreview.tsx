@@ -1,5 +1,6 @@
-import { cn } from "../../../lib/utils";
-import type { Conversation } from "../../../store/chatStore";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
+import type { Conversation } from "@/store/chatStore";
 
 export function ConversationPreview({
   conversation,
@@ -34,12 +35,11 @@ export function ConversationPreview({
       aria-label={`Chat with ${conversation.sendTo.name}`}
     >
       {/* Avatar */}
-      <div className="flex-shrink-0">
-        <img
-          src={conversation.sendTo.avatar}
-          alt={conversation.sendTo.name}
-          className="w-12 h-12 rounded-full object-cover"
-        />
+      <div>
+        <Avatar className="size-12 after:border-none">
+          <AvatarImage src={conversation.sendTo.avatar} />
+          <AvatarFallback>{conversation.sendTo.name}</AvatarFallback>
+        </Avatar>
       </div>
 
       {/* Content */}
@@ -48,7 +48,7 @@ export function ConversationPreview({
           <span className="font-bold text-gray-900 text-sm truncate">
             {conversation.sendTo.name}
           </span>
-          <span className="text-xs text-gray-400 flex-shrink-0">
+          <span className="text-xs text-gray-400 shrink-0">
             {formatTimestamp(conversation.lastestMessage.timestamp)}
           </span>
         </div>

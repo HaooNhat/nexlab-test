@@ -1,9 +1,8 @@
-import { faCaretDown } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { cn } from "@/lib/utils";
+import { useUserStore } from "@/store/userStore";
+import { ChevronDown } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { cn } from "../../../lib/utils";
-import { useUserStore } from "../../../store/userStore";
 
 const statuses = ["sale", "buy"] as const;
 
@@ -32,7 +31,7 @@ export function StatusBar() {
           className="flex items-center gap-2 font-bold px-4 py-1 hover:ring-1 border-gray-500 bg-gray-100 rounded-2xl cursor-pointer"
         >
           Status: {userStatus[0].toUpperCase() + userStatus.slice(1)}
-          <FontAwesomeIcon icon={faCaretDown} />
+          <ChevronDown />
         </button>
 
         {open && (

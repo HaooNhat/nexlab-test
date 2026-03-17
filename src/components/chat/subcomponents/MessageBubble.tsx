@@ -1,7 +1,8 @@
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
+import type { Message } from "@/store/chatStore";
+import type { User } from "@/store/userStore";
 import { motion } from "motion/react";
-import { cn } from "../../../lib/utils";
-import type { Message } from "../../../store/chatStore";
-import type { User } from "../../../store/userStore";
 
 export function MessageBubble({
   message,
@@ -31,15 +32,16 @@ export function MessageBubble({
       )}
     >
       <div className={cn("flex flex-row items-start justify-center")}>
-        {/* Render avatar on the target side */}
-        {!message.isOwn && (
-          <div className="flex-shrink-0">
-            <img
-              src={sendTo.avatar}
-              alt={sendTo.name}
-              className="w-10 h-10 rounded-full object-cover"
-            />
+        {/* Render avatar on the target side and when display timestamp */}
+        {!message.isOwn && position.showTimestamp ? (
+          <div>
+            <Avatar className="size-10">
+              <AvatarImage src={sendTo.avatar} />
+              <AvatarFallback>alt={sendTo.name}</AvatarFallback>
+            </Avatar>
           </div>
+        ) : (
+          <div className="size-10"></div>
         )}
 
         <motion.div
@@ -51,7 +53,7 @@ export function MessageBubble({
         >
           <div
             className={cn(
-              "px-4 py-2 rounded-2xl max-w-md break-words",
+              "px-4 py-2 rounded-3xl max-w-md wrap-break-word",
               message.isOwn
                 ? "bg-blue-500 text-white"
                 : "bg-gray-300 text-gray-800",

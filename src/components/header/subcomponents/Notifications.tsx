@@ -1,13 +1,13 @@
-import { faBell as faBellLight } from "@fortawesome/free-regular-svg-icons";
-import { faBell as faBellDark } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Bell } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-type Notification = {
+interface Notification {
   id: string;
   text: string;
-};
+}
 
 export function Notifications() {
   const [open, setOpen] = useState(false);
@@ -27,12 +27,13 @@ export function Notifications() {
 
   return (
     <motion.div layout="position" ref={ref} className="relative">
-      <button
+      <Button
+        variant={"ghost"}
         onClick={() => setOpen((prev) => !prev)}
-        className="w-10 h-10 p-2 rounded-full hover:bg-gray-100 flex items-center justify-center"
+        className="size-9 rounded-full"
       >
-        <FontAwesomeIcon icon={open ? faBellDark : faBellLight} />
-      </button>
+        <Bell className={cn("size-5", open && "fill-black")} />
+      </Button>
 
       {open && (
         <div className="absolute right-0 mt-2 w-64 rounded-lg border bg-white shadow-lg">
