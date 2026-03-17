@@ -47,9 +47,9 @@ export function MessageInput({
     <div className="px-6 py-4 border-t border-gray-200">
       <div className="bg-white px-2 py-1 rounded-lg flex items-center gap-3">
         <button
-          className="p-2 hover:bg-gray-100 rounded-full transition-colors"
           aria-label="Add emoji"
           type="button"
+          className="w-9 h-9 p-2 hover:bg-gray-100 rounded-full transition-colors"
         >
           <FontAwesomeIcon icon={faSmile} className="w-5 h-5 text-gray-500" />
         </button>
@@ -67,9 +67,9 @@ export function MessageInput({
         />
 
         <button
-          className="p-2 hover:bg-gray-100 rounded-full transition-colors"
           aria-label="Attach file"
           type="button"
+          className="w-9 h-9 p-2 hover:bg-gray-100 rounded-full transition-colors"
         >
           <FontAwesomeIcon
             icon={faPaperclip}
@@ -80,9 +80,9 @@ export function MessageInput({
         <button
           onClick={handleSend}
           disabled={!input.trim() || isSending}
-          className="w-10 h-10 flex items-center justify-center bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 disabled:cursor-not-allowed rounded-full transition-all shadow-lg hover:shadow-xl"
           aria-label="Send message"
           type="button"
+          className="w-9 h-9 flex items-center justify-center bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 disabled:cursor-not-allowed rounded-full transition-all shadow-lg hover:shadow-xl"
         >
           <FontAwesomeIcon icon={faPaperPlane} className="-ml-0.5 text-white" />
         </button>
